@@ -1,3 +1,21 @@
+.capstone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border-radius: 10px;
+  color: #664618;
+  background: #fff5df;
+  border: 1px solid #eddfbe;
+  padding: 13px 17px;
+  font-size: 14px;
+  margin-bottom: 17px;
+  text-decoration: none;
+}
+.capstone:hover span {
+  text-decoration: underline;
+}
 * {
   box-sizing: border-box;
 }

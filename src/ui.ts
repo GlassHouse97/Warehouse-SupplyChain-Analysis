@@ -1,4 +1,5 @@
 import {
+  Flag,
   ChartNoAxesCombined,
   Truck,
   ShoppingCart,
@@ -45,6 +46,7 @@ import type { Row, Status } from './report'
 import type { Item } from './types'
 
 const icons = {
+  Flag,
   ChartNoAxesCombined,
   Truck,
   ShoppingCart,

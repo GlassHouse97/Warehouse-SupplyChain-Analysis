@@ -1,3 +1,27 @@
+aside nav .challenge-link {
+  color: #f9d999;
+}
+.challenge-banner {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 17px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #c8ded3;
+  border-radius: 13px;
+  color: #195740;
+  background: #e5f3ea;
+  flex-wrap: wrap;
+}
+.challenge-banner:hover {
+  background: #dcf0e2;
+}
+.challenge-banner span {
+  flex: 1 1 210px;
+}
+.challenge-banner strong {
+  font-size: 13px;
+}
 @font-face {
   font-family: 'DM Sans';
   src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');

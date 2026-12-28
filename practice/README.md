@@ -12,13 +12,14 @@ Extract the ZIP first. Everything you need for the first case is inside, includi
 | --- | --- | --- |
 | A browser | `START-HERE.html` | Work offline through four cases. Check your numbers, write a recommendation, then **Save my work** before closing. This saves a text report. |
 | Excel | `Ridgeline-Starter.xlsx` | Start on **Exercises**. Enter numbers or formulas in yellow cells. Use **Inputs** and **Daily** for cases 1–3. Save a copy. |
+| The $25,000 capstone | `capstone.html` or `Ridgeline-Capstone.xlsx` | Read [the assignment](capstone.md). Try two allocations, then submit the order and a memo explaining your trade-offs. |
 | SQL | `ridgeline.sqlite` and `sql/starter.sql` | Open the database in a SQLite editor, then run and adapt the starter queries one at a time. The tables are already loaded. |
 | Python | `python/starter.py` | With Python 3.9 or newer, run `python python/starter.py` from the extracted folder. Edit the TODOs and rerun. No packages required. |
-| Your own analysis tool | `data/` | Import the three CSV files. Preserve text IDs, missing cells and negative values. |
+| Your own analysis tool | `data/` | Use items, history and receipts for the four cases. Use capstone for the budget challenge. Preserve text IDs, missing cells and negative values. |
 
 All quantities are case equivalents unless stated otherwise. The company and all records are fictional. The optional GitHub links require internet access.
 
-## Rules for the meeting
+## Rules for the four short cases
 
 - April 6 is day 0, April 20 is day 14, May 4 is day 28 and June 1 is day 56.
 - Opening availability equals on-hand cases less commitments. The opening snapshot has no forecast deduction.
@@ -82,7 +83,11 @@ The balance at arrival already reflects demand since April 6. For each window, s
 
 **Bonus for SQL users.** A join between 13 sales weeks and three open PO lines for LT-210 inflated both totals. Run the last query in `sql/starter.sql`. Explain why it fails and fix the aggregation.
 
-## What to hand in
+## Capstone · How would you spend $25,000? — 30–45 minutes
+
+Two suppliers just changed dates. You get one purchase round across seven products. What deserves faster shipping? Which shortage would you accept? Compare two plans and defend your recommendation with costs, dates and remaining risks. Open `capstone.html` or the Excel capstone and use the [separate brief and scoring rubric](capstone.md). This exercise supplies its own seasonal forecasts and revised receipts.
+
+## What to hand in for the short cases
 
 For each case, write a short buyer note with your decision, one number or date that supports it, and the assumption you would verify next. Include your formula or query so someone else can reproduce it. The self-checker grades the numbers only.
 
@@ -95,8 +100,9 @@ For each case, write a short buyer note with your decision, one number or date t
 | `data/items.csv` · 64 rows, one per SKU | `sku` is a text key. `name`, `category`, `group_name`, `vendor` and `source` describe the item. `pack` is pieces per case. `cost` is USD per case. `on_hand` and `committed` are opening case counts. |
 | `data/history.csv` · 16,957 rows, one per recorded SKU and Monday | `week_start` is the first day of the week. `cases` and `revenue` are signed net quantities and USD. Blank means unreported. Zero means measured zero. Some new items have fewer weeks. |
 | `data/receipts.csv` · 61 rows, one per PO and SKU | `po_id` can span products. `eta` is the estimated date of arrival, which may be missing. `cases` is the expected quantity. |
+| `data/capstone.csv` · 399 rows, one per SKU and date | Seven products × 57 dates. See the [field guide](capstone.md#reproduce-the-calculations) for opening stock, forecast, safety, regular case cost and receipts and balances before and after the delays. |
 
-Dates use YYYY-MM-DD. The SQLite tables are named `items`, `history` and `receipts`. Join each fact table to the unique item key. Aggregate sales and orders separately before combining them.
+Dates use YYYY-MM-DD. The SQLite tables are named `items`, `history`, `receipts` and `capstone`. Join each fact table to the unique item key. Aggregate sales and orders separately before combining them.
 
 ## Check your work
 

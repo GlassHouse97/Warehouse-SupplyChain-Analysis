@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The $25,000 buying challenge · Ridgeline</title>
+    <link rel="stylesheet" href="capstone.css">
+  </head>
+  <body>
+    <header><div class="wrap top">
+      <a class="brand" href="/" id="home">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <path d="M3 31 17 8l5 8-3.5 5-1.5-2.5L9.5 31Z" fill="#b3e6c2"/>
+          <path d="M14 31 26.5 12 38 31h-7L26 23l-5 8Z" fill="#f3c772"/>
+        </svg>Ridgeline <span>Supply Chain Lab</span>
+      </a>
+      <div class="actions"><a id="cases" href="practice.html">Case studies</a>
+        <a id="workbook" href="downloads/Ridgeline-Capstone.xlsx" download>Excel version ↓</a>
+        <a id="kit" href="downloads/Ridgeline-Practice.zip" download>Practice kit ↓</a>
+      </div>
+    </div></header>
+    <main class="wrap">
+      <div class="intro split">
+        <div><div class="kicker">Capstone &nbsp; / &nbsp; Pinecrest Outfitters &nbsp; / &nbsp; April 6, 2026</div>
+        <h1>The $25,000 buying challenge</h1>
+        <p>Two suppliers just pushed back deliveries. Protect the next eight weeks of sales without overbuying.</p></div>
+        <div class="actions"><button id="brief" class="btn">Read the brief</button><a href="#memo" class="btn primary">Write your memo ↓</a></div>
+      </div>
+      <section class="notices" aria-label="Supplier updates" id="notices"></section>
+      <div class="summary" id="summary" aria-live="polite" aria-atomic="true"></div>
+      <div class="float" aria-hidden="true"><div id="running" hidden></div></div>
+      <div id="alert" role="alert" hidden></div>
+      <section class="sheet">
+        <div class="split pad">
+          <div><h2>Build your order</h2>
+          <p>Enter whole cases. Regular arrives Apr 20. Express arrives Apr 10 for 25% more.</p></div>
+          <div class="actions"><button id="reset" class="link">Clear quantities</button>
+            <button id="save" class="btn">Save for comparison</button></div>
+        </div>
+        <div id="board"></div>
+        <div class="pad table-help">Select an item to inspect its daily balances. One stockout day means one item closed at or below zero for one day. Dates include scheduled receipts.</div>
+      </section>
+      <section id="compare" class="sheet" hidden></section>
+      <section id="memo" class="sheet pad">
+        <div class="split">
+          <div><div class="kicker">Your deliverable</div><h2>Brief the purchasing manager</h2></div>
+          <button id="rubric" class="link">How to assess your memo ↗</button>
+        </div>
+        <p>Open with the amount you want approved. Use the numbers below to defend your decision. The tool checks arithmetic and completion. Use the rubric to assess your reasoning.</p>
+        <div id="evidence"></div>
+        <div class="writing">
+          <label>1. What did you protect?<textarea rows="5" maxlength="2000" id="priorities" placeholder="Name a SKU, its cost and the stockout days your purchase avoids."></textarea></label>
+          <label>2. What did you give up?<textarea rows="5" maxlength="2000" id="tradeoff" placeholder="Compare an alternative. Explain a delay, an express fee or cash held back."></textarea></label>
+          <label>3. What still needs attention?<textarea rows="5" maxlength="2000" id="followup" placeholder="Name the remaining risk, who you’ll contact and by what date."></textarea></label>
+        </div>
+        <div class="split export"><span id="ready" role="status"></span>
+          <div class="actions"><button id="csv" class="btn">Order CSV ↓</button><button id="report" class="btn primary">Download buyer memo ↓</button></div></div>
+        <p id="debrief" hidden>Finished your recommendation? <a href="https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/blob/main/practice/capstone-debrief.md" target="_blank" rel="noreferrer">Compare two worked plans on GitHub ↗</a></p>
+      </section>
+      <footer>Fictional data · No purchase is sent. <span id="storage"></span> <a id="guide" href="https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/blob/main/practice/capstone.md" target="_blank" rel="noreferrer">Analyst guide ↗</a></footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title"><div class="split"><h2 id="dialog-title">Challenge brief</h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-text"></div></dialog>
+    <noscript>Use the Excel capstone in the practice kit or enable JavaScript to try the interactive version.</noscript>
+    <script src="capstone-data.js"></script>
+    <script src="capstone-model.js"></script>
+    <script src="capstone.js"></script>
+  </body>
+</html>

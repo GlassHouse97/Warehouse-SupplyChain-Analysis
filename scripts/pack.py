@@ -1,4 +1,4 @@
-"""Make an offline teaching kit from the same three tables the browser exports."""
+"""Make an offline teaching kit from the practice tables and capstone scenario."""
 from __future__ import annotations
 
 import argparse
@@ -11,6 +11,10 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent.parent
 PRACTICE = ROOT / "practice"
 DOWNLOADS = ROOT / "public" / "downloads"
+PAGE_ASSETS = {
+    "practice.html": ("practice.css", "practice-data.js", "practice.js"),
+    "capstone.html": ("capstone.css", "capstone-data.js", "capstone-model.js", "capstone.js"),
+}
 SCHEMA = {
     "items": """sku TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL,
         category TEXT NOT NULL, group_name TEXT NOT NULL, vendor TEXT NOT NULL,
@@ -20,6 +24,12 @@ SCHEMA = {
         cases REAL, revenue REAL, PRIMARY KEY (sku, week_start)""",
     "receipts": """sku TEXT NOT NULL REFERENCES items(sku), po_id TEXT NOT NULL,
         eta TEXT, cases REAL NOT NULL, PRIMARY KEY (sku, po_id)""",
+    "capstone": """sku TEXT NOT NULL REFERENCES items(sku), name TEXT NOT NULL,
+        vendor TEXT NOT NULL, case_cost REAL NOT NULL, available REAL NOT NULL,
+        pace REAL NOT NULL, safety REAL NOT NULL,
+        day INTEGER NOT NULL CHECK(day BETWEEN 0 AND 56), stock_date TEXT NOT NULL,
+        demand REAL NOT NULL, original_incoming REAL NOT NULL, revised_incoming REAL NOT NULL,
+        original_close REAL NOT NULL, revised_close REAL NOT NULL, PRIMARY KEY (sku, day)""",
 }
 
 
@@ -44,15 +54,15 @@ def build_database() -> None:
         db.close()
 
 
-def offline_page() -> bytes:
-    """Inline the three local assets so the exercise can open directly from disk."""
-    public = ROOT / "public"
-    html = (public / "practice.html").read_text(encoding="utf-8")
-    for name, tag in [("practice.css", "style"), ("practice-data.js", "script"), ("practice.js", "script")]:
-        asset = (public / name).read_text(encoding="utf-8")
+def offline_page(source: Path) -> bytes:
+    """Inline each page's assets so it opens from disk without a server."""
+    html = source.read_text(encoding="utf-8")
+    for name in PAGE_ASSETS[source.name]:
+        tag = "style" if name.endswith(".css") else "script"
+        asset = source.with_name(name).read_text(encoding="utf-8")
         reference = (f'<script src="{name}"></script>' if tag == "script"
                      else f'<link rel="stylesheet" href="{name}">')
-        if html.count(reference) != 1 or f"</{tag}>" in asset:
+        if html.count(reference) != 1 or f"</{tag}>" in asset.lower():
             raise ValueError(f"Check offline embedding for {name}")
         html = html.replace(reference, f"<{tag}>\n{asset}\n</{tag}>")
     return html.encode("utf-8")
@@ -62,8 +72,11 @@ def make_zip() -> bytes:
     # Include guided feedback but keep worked scripts and local scratch files out of the kit.
     files = {
         "START-HERE.html": ROOT / "public" / "practice.html",
+        "capstone.html": ROOT / "public" / "capstone.html",
         "Ridgeline-Starter.xlsx": DOWNLOADS / "Ridgeline-Starter.xlsx",
+        "Ridgeline-Capstone.xlsx": DOWNLOADS / "Ridgeline-Capstone.xlsx",
         "README.md": PRACTICE / "README.md",
+        "capstone.md": PRACTICE / "capstone.md",
         "ridgeline.sqlite": PRACTICE / "ridgeline.sqlite",
         "sql/starter.sql": PRACTICE / "sql" / "starter.sql",
         "python/starter.py": PRACTICE / "python" / "starter.py",
@@ -75,7 +88,7 @@ def make_zip() -> bytes:
             info = ZipInfo(name, date_time=(2026, 4, 6, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
-            content = offline_page() if name == "START-HERE.html" else source.read_bytes()
+            content = offline_page(source) if source.suffix == ".html" else source.read_bytes()
             if source.suffix in {".md", ".html", ".sql", ".py"}:
                 content = content.replace(b"\r\n", b"\n")
             archive.writestr(info, content, compress_type=ZIP_DEFLATED)

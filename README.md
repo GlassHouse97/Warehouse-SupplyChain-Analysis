@@ -4,13 +4,25 @@
 
 ## Download and try it yourself
 
-**[Download the practice kit (.zip, about 0.5 MB)](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/public/downloads/Ridgeline-Practice.zip)** &nbsp; · &nbsp; [Excel only (.xlsx)](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/public/downloads/Ridgeline-Starter.xlsx) &nbsp; · &nbsp; [Read the case questions](practice/README.md)
+**[Download the practice kit (.zip)](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/public/downloads/Ridgeline-Practice.zip)** &nbsp; · &nbsp; [Excel starter](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/public/downloads/Ridgeline-Starter.xlsx) &nbsp; · &nbsp; [Excel capstone](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/public/downloads/Ridgeline-Capstone.xlsx)
 
 1. **Extract the ZIP** and open `START-HERE.html` in your browser. It runs offline without an account or installation.
 2. **Start with Trail Mug.** Give yourself 10 minutes. Check your calculations and write one recommendation for the buyer.
 3. **Save your work** to download your answers and decision notes as a text file before closing. Compare them with the [worked decisions](practice/answers.md) when you're ready.
 
-![The first case asks you to check a supplier’s delivery date using real calculations on fictional inventory](docs/images/practice.png)
+## The $25,000 buying challenge
+
+**Two suppliers just delayed shipments. You have seven products, eight weeks and $25,000.** Do you pay for faster delivery to protect a high-volume seller, or use that money to keep more products on the shelf?
+
+Open **`capstone.html`** from the extracted kit or choose **$25k capstone** in the app. You can start here or warm up with the [four short cases](practice/README.md).
+
+1. Inspect the changed purchase orders and daily balances. Choose how many cases to buy and when they should arrive.
+2. Save one plan. Try a different allocation and compare stockout days, safety gaps, cash left and excess inventory.
+3. Export a seven-line order CSV and a memo defending your decision. Use the 10-point rubric to review your reasoning.
+
+[Read the assignment](practice/capstone.md) · [Inspect the daily data](practice/data/capstone.csv) · [Compare worked plans after your attempt](practice/capstone-debrief.md)
+
+![Unsolved buying challenge with two delayed orders, a $25,000 budget and seven products](docs/images/capstone.png)
 
 ## Pick a case
 
@@ -20,13 +32,14 @@
 | 02 · Ridge Lantern | Decide which orders to include and which suppliers to call. | Receipt timing and exceptions | 10 min |
 | 03 · Summit Daypack | Compare two order sizes and defend the extra spend or savings. | Replenishment and cash commitments | 15 min |
 | 04 · Data audit | Spot missing weeks, recorded zeros and returns before using a forecast. | Data quality and interpretation | 15 min |
+| [Capstone · $25,000](practice/capstone.md) | Allocate a limited budget after two suppliers change dates. Defend your decision to the purchasing manager. | Purchasing, service and working capital | 30–45 min |
 
 ### Prefer your own tools?
 
-- **Excel** · The workbook includes the inputs, a daily projection grid and 12 self-checking questions for the first three cases.
+- **Excel** · The starter has 12 self-checking questions for the first three cases. The capstone workbook adds an editable purchasing plan, daily calculations and six prompts for your recommendation.
 - **SQL** · Open the preloaded [SQLite database](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/practice/ridgeline.sqlite) and try the [starter queries](practice/sql/starter.sql).
 - **Python** · Run [the starter script](practice/python/starter.py) from the extracted kit with Python 3.9+. It uses only the standard library.
-- **Power BI, Tableau or spreadsheets** · Use the [data dictionary](practice/README.md#data-dictionary) and the three CSVs in the kit. Preview [items](practice/data/items.csv), [weekly sales](practice/data/history.csv) and [open receipts](practice/data/receipts.csv) individually on GitHub.
+- **Power BI, Tableau or spreadsheets** · Use the [data dictionary](practice/README.md#data-dictionary) and the four CSVs in the kit. Preview [items](practice/data/items.csv), [weekly sales](practice/data/history.csv), [open receipts](practice/data/receipts.csv) and [daily capstone balances](practice/data/capstone.csv) individually on GitHub.
 
 ## Why I built Ridgeline
 
@@ -54,6 +67,7 @@ The full app adds seasonal forecasts, adjustable buying rules and a practice ord
 | Planning rules | Set lead, order interval, sourcing, base weeks and buffer across the catalog or for a category, group, vendor or SKU. |
 | Guided lessons | Work through five shorter multiple-choice decisions with feedback and links to the implementation. |
 | Case studies | Solve four assignments independently, check your work and download a buyer memo. |
+| $25k capstone | Budget across seven products, compare allocations and export your purchasing recommendation. |
 | Data explorer | Download the item, movement and receipt tables as CSV and check the analysis independently. |
 
 ## Build your own model
@@ -74,6 +88,7 @@ Start with the smallest version you can reconcile by hand. These resources follo
 | How does a week of sales change a proposed order? | [Forecast and daily stock model](src/model.ts) |
 | How do the views stay consistent? | [Report and PO comparison](src/report.ts), [Watchlist](src/watch.ts) and [drafts](src/purchasing.ts) |
 | How does the interface explain the math? | [Charts](src/charts.ts), [item details](src/detail.ts) and [lessons](src/lessons.ts) |
+| How do the delayed shipments affect a buying decision? | [Build the scenario](src/capstone.ts), [score an order](public/capstone-model.js) and [test the trade-offs](tests/capstone.test.ts) |
 | How do I publish consistent downloads? | [Export the same source rows](scripts/export-data.ts), [package the kit](scripts/pack.py) and [verify the results](scripts/check_kit.py) |
 | What happens when a learner changes a setting? | [Browser preferences](src/preferences.ts), [interface events](src/main.ts) and [browser tests](e2e/) |
 
@@ -103,7 +118,7 @@ To inspect the compiled build yourself, run `npm run preview`. The browser suite
 
 ### Maintainers
 
-The student files are checked in. **Learners can skip this section.** To refresh them after changing the fictional data, use Node.js 24 and Python 3.11+ with SQLite serialization support. Review the authored [exercises](public/practice.js), Excel workbook and answer keys against any new examples before publishing.
+The student files are checked in. **Learners can skip this section.** To refresh them after changing the fictional data, use Node.js 24 and Python 3.11+ with SQLite serialization support. Review the authored [exercises](public/practice.js), [capstone](public/capstone.js), both Excel workbooks and answer keys against any new examples before publishing. Update the workbooks separately if their inputs change.
 
 ```sh
 npm run kit:data
@@ -114,7 +129,7 @@ npm run build
 npm run test:ui
 ```
 
-The kit builder embeds the exercise page, styles, inputs and answer feedback in one offline HTML file. It includes the prepared workbook, CSVs, question guide, database and starter code. Worked SQL and Python solutions stay in the repository. [Cloudflare setup](docs/cloudflare.md) covers the static build and portfolio links.
+The kit builder embeds the styles, data and scripts into two standalone HTML pages. It includes both workbooks, four CSVs, learner guides, the database and starter code. Worked scripts and the capstone debrief stay in the repository. [Cloudflare setup](docs/cloudflare.md) covers the static build and portfolio links.
 
 ## What the demo contains
 

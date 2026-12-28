@@ -41,15 +41,17 @@ Open the deployed address in a fresh private window. Check that the Watchlist sh
 | --- | --- |
 | Interactive demo | `/#watchlist` |
 | Case studies in the browser | `/practice.html` |
+| $25,000 buying challenge | `/capstone.html` |
+| Excel capstone | `/downloads/Ridgeline-Capstone.xlsx` |
 | Full offline exercise kit | `/downloads/Ridgeline-Practice.zip` |
 | Excel starter | `/downloads/Ridgeline-Starter.xlsx` |
 | Start learning | `/#lessons` |
 | Forecast walkthrough | `/#charts` |
 | Practice data | `/#data` |
 
-For a learning portfolio, make **Try the case studies** the primary link. Add **Download the kit** beside it. Use the [unsolved exercise screenshot](images/practice.png) as the thumbnail. Test a fresh download and open the extracted HTML offline before sharing.
+For a learning portfolio, link **Try the $25,000 challenge** to the capstone and add **Download the kit** beside it. Use the [unsolved challenge screenshot](images/capstone.png) as the thumbnail. Test a fresh download and open both extracted HTML pages offline before sharing.
 
-> Can a delivery be large enough and still arrive too late? I built an interactive warehouse planning lab where you can answer that question, check your calculations and write a recommendation for a buyer. Try four cases in a browser, or download the fictional data to use in Excel, SQL or Python.
+> Two suppliers just delayed shipments. How would you spend $25,000 across seven products? I built an interactive warehouse planning lab where you can compare two orders, see which shortages remain and write a recommendation for a buyer. Start with four short cases or jump into the budget challenge.
 
 Pair the demo link with [the source repository](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis). The lab is designed for a dedicated origin and can be linked directly from a project card.
 

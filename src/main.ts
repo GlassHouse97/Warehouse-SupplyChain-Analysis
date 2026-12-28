@@ -106,6 +106,7 @@ function sidebar() {
       <button data-rule="">${icon('Settings2', 19)} Planning rules${Object.keys(prefs.book).length ? '<span class="count">' + Object.keys(prefs.book).length + '</span>' : ''}</button>
       <h3>Learn</h3>${nav('lessons')}
       <a href="/practice.html" target="_blank" rel="noopener">${icon('BookOpen', 19)} Case studies ${icon('ArrowUpRight', 15)}</a>
+      <a href="/capstone.html" target="_blank" rel="noopener" class="challenge-link">${icon('Flag', 19)} $25k capstone ${icon('ArrowUpRight', 15)}</a>
       ${nav('data')}
       <a href="${repo}/blob/main/docs/build-your-own.md" target="_blank" rel="noopener noreferrer">${icon('FileText', 19)} Build guide ${icon('ArrowUpRight', 15)}</a>
     </nav>
@@ -145,9 +146,9 @@ function content(view: Page) {
     case 'orders':
       return orders(rows, poQuery, flagged)
     case 'builder':
-      return builder(rows, prefs.draft)
+      return challengeLink() + builder(rows, prefs.draft)
     case 'lessons':
-      return lessons(lesson, prefs.done, choice)
+      return challengeLink() + lessons(lesson, prefs.done, choice)
     case 'data':
       return explorer(rawTab, rawSku)
     case 'charts': {
@@ -159,6 +160,13 @@ function content(view: Page) {
       )
     }
   }
+}
+function challengeLink() {
+  return `<a class="challenge-banner" href="/capstone.html" target="_blank" rel="noopener">
+    ${icon('Flag', 22)}
+    <span><b>Can you stretch $25,000 across seven products?</b>
+    <small>Respond to two supplier delays, compare orders and defend your decision.</small></span>
+    <strong>Try the capstone ↗</strong></a>`
 }
 function render() {
   const view = route()
