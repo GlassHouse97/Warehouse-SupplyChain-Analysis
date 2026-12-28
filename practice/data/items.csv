@@ -1,0 +1,65 @@
+﻿"sku","name","category","group_name","vendor","source","pack","cost","on_hand","committed"
+"TM-100","Trail Mug","Camp kitchen","Tableware","Dapple Creek","Domestic",12,48,150,15
+"LT-210","Ridge Lantern","Lighting","Lanterns","Sunfinch Works","Imported",6,90,105,20
+"PK-320","Summit Daypack","Packs","Daypacks","Balsam Arch","Domestic",4,120,72,10
+"TN-410","Willow 2P Tent","Shelter","Tents","Far Crest Gear","Imported",2,156,189,0
+"HY-510","Frost Flask","Hydration","Bottles","Dapple Creek","Domestic",12,112,26,26
+"SB-610","Aspen Mummy Bag","Sleep systems","Sleeping bags","Sage Hollow","Imported",4,192,174,4
+"CH-710","Meadow Camp Chair","Furniture","Seating","Sage Hollow","Imported",4,106,364,0
+"NV-810","Pine Compass","Trail gear","Navigation","Kitebeam Supply","Domestic",16,116,53,11
+"CK-150","Copper Camp Kettle","Camp kitchen","Cookware","Far Crest Gear","Imported",6,96,7,7
+"HL-250","Vale Headlamp","Lighting","Headlamps","Sunfinch Works","Imported",12,142,544,0
+"EX-360","Alpine Pack 45L","Packs","Expedition packs","Far Crest Gear","Imported",2,132,248,14
+"TG-450","Alloy Stake Set","Shelter","Tent accessories","Kitebeam Supply","Domestic",20,92,58,7
+"WS-550","Bluff Water Tank","Hydration","Water storage","Balsam Arch","Domestic",4,86,0,0
+"BD-650","Glen Sleep Pad","Sleep systems","Bedding","Balsam Arch","Domestic",4,98,224,15
+"TB-750","Slat Camp Table","Furniture","Tables","Sage Hollow","Imported",2,86,147,4
+"WP-850","Birch Walking Pole","Trail gear","Walking poles","Sunfinch Works","Imported",8,96,135,0
+"TM-110","Enamel Plate","Camp kitchen","Tableware","Dapple Creek","Domestic",12,54,118,4
+"LT-220","Lunar Tent Light","Lighting","Lanterns","Sunfinch Works","Imported",8,88,144,16
+"PK-330","Reed Sling Pack","Packs","Daypacks","Balsam Arch","Domestic",8,96,194,7
+"TN-420","Willow 4P Tent","Shelter","Tents","Far Crest Gear","Imported",1,138,227,3
+"HY-520","Reef Sport Bottle","Hydration","Bottles","Dapple Creek","Domestic",16,96,315,45
+"SB-620","Aspen Junior Bag","Sleep systems","Sleeping bags","Sage Hollow","Imported",6,162,69,5
+"CH-720","Cottonwood Bench","Furniture","Seating","Sage Hollow","Imported",2,96,186,2
+"NV-820","Summit Map Sleeve","Trail gear","Navigation","Kitebeam Supply","Domestic",24,68,88,8
+"CK-160","Stacking Pot Set","Camp kitchen","Cookware","Far Crest Gear","Imported",4,132,126,6
+"HL-260","Vale Pro Headlamp","Lighting","Headlamps","Sunfinch Works","Imported",8,156,90,2
+"EX-370","Alpine Pack 65L","Packs","Expedition packs","Far Crest Gear","Imported",2,168,336,14
+"TG-460","Reflective Guyline","Shelter","Tent accessories","Kitebeam Supply","Domestic",24,58,138,8
+"WS-560","Reservoir 2L","Hydration","Water storage","Balsam Arch","Domestic",8,88,130,4
+"BD-660","Foam Bedroll","Sleep systems","Bedding","Balsam Arch","Domestic",6,79,33,11
+"TB-760","Mesa Picnic Table","Furniture","Tables","Sage Hollow","Imported",1,76,165,4
+"WP-860","Crag Pole Pair","Trail gear","Walking poles","Sunfinch Works","Imported",4,110,211,3
+"TM-120","Nesting Bowl Set","Camp kitchen","Tableware","Dapple Creek","Domestic",6,58,216,6
+"LT-230","Dusk String Lights","Lighting","Lanterns","Sunfinch Works","Imported",6,72,120,0
+"PK-340","Loop Hip Pack","Packs","Daypacks","Balsam Arch","Domestic",12,108,139,19
+"TN-430","Hollow Solo Tent","Shelter","Tents","Far Crest Gear","Imported",2,140,11,4
+"HY-530","Short Steel Flask","Hydration","Bottles","Dapple Creek","Domestic",12,105,255,0
+"SB-630","Crag Winter Bag","Sleep systems","Sleeping bags","Sage Hollow","Imported",2,154,79,4
+"CH-730","Pocket Trail Stool","Furniture","Seating","Sage Hollow","Imported",8,76,148,5
+"NV-830","Pocket Trail Log","Trail gear","Navigation","Kitebeam Supply","Domestic",24,36,25,0
+"CK-170","Twin Burner Stove","Camp kitchen","Cookware","Far Crest Gear","Imported",2,124,262,10
+"HL-270","Blink Clip Light","Lighting","Headlamps","Sunfinch Works","Imported",16,64,370,10
+"EX-380","Summit Rain Cover","Packs","Expedition packs","Far Crest Gear","Imported",12,82,132,0
+"TG-470","Pine Tarp","Shelter","Tent accessories","Kitebeam Supply","Domestic",6,72,34,17
+"WS-570","Reservoir 3L","Hydration","Water storage","Balsam Arch","Domestic",6,82,262,7
+"BD-670","Drift Camp Quilt","Sleep systems","Bedding","Balsam Arch","Domestic",4,144,126,0
+"TB-770","Portable Cook Stand","Furniture","Tables","Sage Hollow","Imported",2,112,71,5
+"WP-870","Folding Trek Poles","Trail gear","Walking poles","Sunfinch Works","Imported",6,146,13,4
+"TM-130","Foldaway Spork","Camp kitchen","Tableware","Dapple Creek","Domestic",24,42,147,
+"LT-240","Beacon Mini Lantern","Lighting","Lanterns","Sunfinch Works","Imported",10,65,10,4
+"PK-350","Cove Rolltop","Packs","Daypacks","Balsam Arch","Domestic",4,116,84,6
+"TN-440","Bay Family Tent","Shelter","Tents","Far Crest Gear","Imported",1,192,,3
+"HY-540","Ripple Travel Cup","Hydration","Bottles","Dapple Creek","Domestic",24,132,122,6
+"SB-640","Hearth Double Bag","Sleep systems","Sleeping bags","Sage Hollow","Imported",2,114,8,6
+"CH-740","Low Beach Seat","Furniture","Seating","Sage Hollow","Imported",4,72,333,10
+"NV-840","Pathfinder Compass","Trail gear","Navigation","Kitebeam Supply","Domestic",12,138,57,1
+"CK-180","Field Coffee Press","Camp kitchen","Cookware","Far Crest Gear","Imported",6,93,154,14
+"HL-280","Headlamp Strap","Lighting","Headlamps","Sunfinch Works","Imported",24,54,6,4
+"EX-390","Drift Dry Bag","Packs","Expedition packs","Far Crest Gear","Imported",8,85,499,5
+"TG-480","Tent Repair Kit","Shelter","Tent accessories","Kitebeam Supply","Domestic",16,54,81,9
+"WS-580","Spare Bite Valve","Hydration","Water storage","Balsam Arch","Domestic",24,44,28,4
+"BD-680","Puff Air Pillow","Sleep systems","Bedding","Balsam Arch","Domestic",12,78,9,4
+"TB-780","Side Table Clip","Furniture","Tables","Sage Hollow","Imported",12,56,180,9
+"WP-880","Rubber Pole Tips","Trail gear","Walking poles","Sunfinch Works","Imported",24,48,102,4

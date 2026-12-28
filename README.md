@@ -1,25 +1,47 @@
 # Ridgeline · Supply Chain Lab
 
-**An interactive warehouse replenishment project for analysts.** Built by [GlassHouse97](https://github.com/GlassHouse97) with TypeScript, Vite and a fictional outdoor equipment distributor.
+**Can a shipment be big enough and still arrive too late?** You're the inventory analyst at a fictional outdoor equipment distributor. Your buyer has a supplier call this morning. Use the sales, inventory and open orders to decide what to ask for.
 
-A buyer has 135 cases of trail mugs available. Another 100 arrive in a month. The delivery looks big enough, but will it get there in time?
+## Download and try it yourself
 
-I spent months building inventory planning tools, and this is the question I kept coming back to. A total on a dashboard can hide several days of trouble. I built Ridgeline so a new analyst can follow a number back to the records, change an assumption and explain a buying decision to someone else.
+**[Download the practice kit (.zip, about 0.5 MB)](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/public/downloads/Ridgeline-Practice.zip)** &nbsp; · &nbsp; [Excel only (.xlsx)](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/public/downloads/Ridgeline-Starter.xlsx) &nbsp; · &nbsp; [Read the case questions](practice/README.md)
 
-[Run locally](#run-locally) · [Try the first case](#try-the-first-case) · [Build your own model](#build-your-own-model) · [Cloudflare setup](docs/cloudflare.md)
+1. **Extract the ZIP** and open `START-HERE.html` in your browser. It runs offline without an account or installation.
+2. **Start with Trail Mug.** Give yourself 10 minutes. Check your calculations and write one recommendation for the buyer.
+3. **Save your work** to download your answers and decision notes as a text file before closing. Compare them with the [worked decisions](practice/answers.md) when you're ready.
 
-![Inventory watchlist with current stock status and projected stockouts with and without purchase orders](docs/images/watchlist.png)
+![The first case asks you to check a supplier’s delivery date using real calculations on fictional inventory](docs/images/practice.png)
 
-## Try the first case
+## Pick a case
 
-Open **Trail Mug** on the Watchlist. The lab opens on April 6, 2026 and keeps that date fixed so everyone can reproduce the same result.
+| Case | Your assignment | Skill | Time |
+| --- | --- | --- | --- |
+| 01 · Trail Mug | Find the last acceptable delivery date and explain the risk of waiting. | Available stock and safety | 10 min |
+| 02 · Ridge Lantern | Decide which orders to include and which suppliers to call. | Receipt timing and exceptions | 10 min |
+| 03 · Summit Daypack | Compare two order sizes and defend the extra spend or savings. | Replenishment and cash commitments | 15 min |
+| 04 · Data audit | Spot missing weeks, recorded zeros and returns before using a forecast. | Data quality and interpretation | 15 min |
 
-1. **Check the count.** Of 150 cases on hand, 15 are committed. That leaves 135 available.
-2. **Set a target.** Weekly pace is 20 cases. Two weeks of lead time, one base week and a 10% buffer on one week's pace give a target of 62.
-3. **Trace the gap.** Stock falls below 62 on May 2. The 100 cases due May 6 restore coverage, leaving four days below target. The item still has stock on all four days.
-4. **Make a recommendation.** Ask whether the shipment can arrive by May 2. If it cannot, compare a regular order of 7 cases with the 10 cases needed to protect the full eight-week window. The two orders cover different dates.
+### Prefer your own tools?
 
-In **Item charts**, move the hypothetical delivery to May 6. A zero-case suggestion for the remaining window can coexist with a warning about an earlier gap. That distinction is the point of the exercise.
+- **Excel** · The workbook includes the inputs, a daily projection grid and 12 self-checking questions for the first three cases.
+- **SQL** · Open the preloaded [SQLite database](https://github.com/GlassHouse97/Warehouse-SupplyChain-Analysis/raw/refs/heads/main/practice/ridgeline.sqlite) and try the [starter queries](practice/sql/starter.sql).
+- **Python** · Run [the starter script](practice/python/starter.py) from the extracted kit with Python 3.9+. It uses only the standard library.
+- **Power BI, Tableau or spreadsheets** · Use the [data dictionary](practice/README.md#data-dictionary) and the three CSVs in the kit. Preview [items](practice/data/items.csv), [weekly sales](practice/data/history.csv) and [open receipts](practice/data/receipts.csv) individually on GitHub.
+
+## Why I built Ridgeline
+
+I spent months building inventory planning tools. One lesson kept coming up. A summary can show enough stock at the end of the month while hiding several difficult days in the middle. I wanted new analysts to be able to trace a buying decision from a row of data to a conversation with a supplier.
+
+The full app adds seasonal forecasts, adjustable buying rules and a practice order builder. [Run it locally](#run-locally) to move beyond the four cases, or [study the calculations](docs/model.md) without setting up the code.
+
+<details>
+<summary>See the full planning workspace and a solved lesson (contains answers)</summary>
+
+![Inventory watchlist and projected stockouts with and without purchase orders](docs/images/watchlist.png)
+
+![Guided exercise with a worked solution](docs/images/lesson.png)
+
+</details>
 
 ## Inside the lab
 
@@ -30,10 +52,9 @@ In **Item charts**, move the hypothetical delivery to May 6. A zero-case suggest
 | PO analysis | Compare balances at the estimated arrival date with and without each specific purchase order. |
 | Order builder | Change quantities and requested dates, compare vendor totals and export a practice purchase order. |
 | Planning rules | Set lead, order interval, sourcing, base weeks and buffer across the catalog or for a category, group, vendor or SKU. |
-| Guided lessons | Work through five decisions with immediate feedback, calculations and links to the implementation. |
+| Guided lessons | Work through five shorter multiple-choice decisions with feedback and links to the implementation. |
+| Case studies | Solve four assignments independently, check your work and download a buyer memo. |
 | Data explorer | Download the item, movement and receipt tables as CSV and check the analysis independently. |
-
-![Guided exercise showing a four-day safety gap before a delivery](docs/images/lesson.png)
 
 ## Build your own model
 
@@ -53,6 +74,7 @@ Start with the smallest version you can reconcile by hand. These resources follo
 | How does a week of sales change a proposed order? | [Forecast and daily stock model](src/model.ts) |
 | How do the views stay consistent? | [Report and PO comparison](src/report.ts), [Watchlist](src/watch.ts) and [drafts](src/purchasing.ts) |
 | How does the interface explain the math? | [Charts](src/charts.ts), [item details](src/detail.ts) and [lessons](src/lessons.ts) |
+| How do I publish consistent downloads? | [Export the same source rows](scripts/export-data.ts), [package the kit](scripts/pack.py) and [verify the results](scripts/check_kit.py) |
 | What happens when a learner changes a setting? | [Browser preferences](src/preferences.ts), [interface events](src/main.ts) and [browser tests](e2e/) |
 
 The calculator accepts ordinary objects, so you can call it from a test or a Node prompt without starting the interface. The same daily balances drive the chart, PO comparisons and order suggestions.
@@ -79,6 +101,21 @@ npm run test:ui
 
 To inspect the compiled build yourself, run `npm run preview`. The browser suite can also use an installed Chrome browser by setting the environment variable `LAB_BROWSER` to `chrome`.
 
+### Maintainers
+
+The student files are checked in. **Learners can skip this section.** To refresh them after changing the fictional data, use Node.js 24 and Python 3.11+ with SQLite serialization support. Review the authored [exercises](public/practice.js), Excel workbook and answer keys against any new examples before publishing.
+
+```sh
+npm run kit:data
+python scripts/pack.py
+python scripts/check_kit.py
+npm test
+npm run build
+npm run test:ui
+```
+
+The kit builder embeds the exercise page, styles, inputs and answer feedback in one offline HTML file. It includes the prepared workbook, CSVs, question guide, database and starter code. Worked SQL and Python solutions stay in the repository. [Cloudflare setup](docs/cloudflare.md) covers the static build and portfolio links.
+
 ## What the demo contains
 
 Pinecrest Outfitters is imaginary. The [generator](src/dataset.ts) creates all 64 SKUs, eight product categories, suppliers, costs, 16,957 weekly observations and 61 open purchase order lines from invented inputs. A fixed seed makes the data reproducible. There is no customer table, private data connection, remote analytics service or upload route.
@@ -87,4 +124,4 @@ All calculations run in the browser. Bookmarks, rule overrides, draft orders and
 
 The lab models one warehouse. A negative projection represents unmet demand. The model assumes scheduled receipts arrive in full and cannot measure sales lost during a stockout. All prices are illustrative USD per case. Treat the results as practice estimates.
 
-Ridgeline uses [DM Sans and Lucide](public/third-party-notices.txt), bundled locally.
+Built by [GlassHouse97](https://github.com/GlassHouse97) with TypeScript and Vite. Ridgeline uses [DM Sans and Lucide](public/third-party-notices.txt), bundled locally.

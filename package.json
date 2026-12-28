@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node --import tsx --test tests/*.test.ts",
+    "kit:data": "node --import tsx scripts/export-data.ts",
     "test:ui": "playwright test"
   },
   "dependencies": {

@@ -9,3 +9,8 @@ test-results/
 .DS_Store
 *.local
 .vscode/
+__pycache__/
+~$*
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

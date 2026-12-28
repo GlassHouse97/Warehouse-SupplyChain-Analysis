@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.zip binary
+*.sqlite binary
+*.xlsx binary
+*.csv -text whitespace=cr-at-eol

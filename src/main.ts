@@ -104,8 +104,10 @@ function sidebar() {
     <nav aria-label="Main">
       <h3>Workspace</h3>${nav('watchlist')}${nav('charts')}${nav('orders')}${nav('builder')}
       <button data-rule="">${icon('Settings2', 19)} Planning rules${Object.keys(prefs.book).length ? '<span class="count">' + Object.keys(prefs.book).length + '</span>' : ''}</button>
-      <h3>Learn</h3>${nav('lessons')}${nav('data')}
-      <a href="${repo}/blob/main/docs/build-your-own.md" target="_blank" rel="noopener noreferrer">${icon('BookOpen', 19)} Build guide ${icon('ArrowUpRight', 15)}</a>
+      <h3>Learn</h3>${nav('lessons')}
+      <a href="/practice.html" target="_blank" rel="noopener">${icon('BookOpen', 19)} Case studies ${icon('ArrowUpRight', 15)}</a>
+      ${nav('data')}
+      <a href="${repo}/blob/main/docs/build-your-own.md" target="_blank" rel="noopener noreferrer">${icon('FileText', 19)} Build guide ${icon('ArrowUpRight', 15)}</a>
     </nav>
     <div class="scene">${landscape()}</div>
     <a class="source-link" href="${repo}" target="_blank" rel="noopener noreferrer">${icon('FileText', 17)} View on GitHub ${icon('ArrowUpRight', 16)}</a>
@@ -131,6 +133,8 @@ function heading(view: Page) {
     <div class="actions">
       ${view === 'charts' ? '<select id="chart-item" aria-label="Choose item">' + productOptions(chartSku) + '</select>' : ''}
       ${view === 'watchlist' || view === 'charts' ? look : ''}
+      ${view === 'data' || view === 'lessons' ? `<a class="btn" href="/downloads/Ridgeline-Practice.zip" download>${icon('Download', 16)} Download practice kit</a>` : ''}
+      ${view === 'lessons' ? '<a class="btn primary" href="/practice.html" target="_blank" rel="noopener">Try case studies ↗</a>' : ''}
       ${['watchlist', 'data', 'builder'].includes(view) ? exp : ''}
     </div></div>`
 }
